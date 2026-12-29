@@ -712,6 +712,7 @@ function ThreeGalleryStage({ images, title, setCursor }) {
         <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] tracking-[0.14em]">
           <button
             type="button"
+            aria-label="Previous screenshot"
             onClick={() => setActiveIndex((i) => (i - 1 + images.length) % images.length)}
             onMouseEnter={() => setCursor('PREV')}
             onMouseLeave={() => setCursor('')}
@@ -723,6 +724,7 @@ function ThreeGalleryStage({ images, title, setCursor }) {
             <button
               key={idx}
               type="button"
+              aria-label={`View screenshot ${idx + 1}`}
               onClick={() => setActiveIndex(idx)}
               onMouseEnter={() => setCursor(`0${idx + 1}`)}
               onMouseLeave={() => setCursor('')}
@@ -737,6 +739,7 @@ function ThreeGalleryStage({ images, title, setCursor }) {
           ))}
           <button
             type="button"
+            aria-label="Next screenshot"
             onClick={() => setActiveIndex((i) => (i + 1) % images.length)}
             onMouseEnter={() => setCursor('NEXT')}
             onMouseLeave={() => setCursor('')}
@@ -750,6 +753,9 @@ function ThreeGalleryStage({ images, title, setCursor }) {
       {/* Fullscreen Lightbox */}
       {expandedSrc && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={current.label}
           onClick={() => setExpandedSrc(null)}
           className="fixed inset-0 z-[100] bg-[#080808]/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
         >
@@ -953,6 +959,10 @@ export default function App() {
       }
       @media (min-width: 1024px) {
         body, a, button { cursor: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .animate-marquee { animation: none; }
       }
     `;
     document.head.appendChild(styleEl);
@@ -1293,6 +1303,10 @@ export default function App() {
               <img
                 src="/omar-portrait.png"
                 alt="Omar Hazem Mostafa"
+                width="645"
+                height="860"
+                loading="lazy"
+                decoding="async"
                 className="relative z-10 w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[420px] h-[330px] sm:h-[390px] lg:h-[430px] object-contain object-bottom scale-110 origin-bottom grayscale contrast-110 hover:grayscale-0 transition-all duration-500"
               />
             </div>
@@ -1598,6 +1612,9 @@ export default function App() {
         />
 
         <aside
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedProject ? selectedProject.title : 'Project case study'}
           className={`absolute top-0 right-0 h-full w-full max-w-2xl bg-[#0b0b0b] hairline-l p-6 sm:p-10 lg:p-12 overflow-y-auto transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             selectedProject ? 'translate-x-0' : 'translate-x-full'
           }`}
